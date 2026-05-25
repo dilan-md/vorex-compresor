@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>VOREX STUDIO</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Geist:wght@400;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#930100",
+                    "surface-container-high": "#2a2a2a",
+                    "surface-container-highest": "#353535",
+                    "tertiary-container": "#ffdad4",
+                    "surface-container-low": "#1b1b1b",
+                    "on-secondary": "#303030",
+                    "on-secondary-container": "#b5b5b5",
+                    "tertiary-fixed": "#ffdad4",
+                    "secondary-container": "#474747",
+                    "surface-dim": "#131313",
+                    "tertiary-fixed-dim": "#ffb4a8",
+                    "on-secondary-fixed": "#1b1b1b",
+                    "primary-fixed": "#e2e2e2",
+                    "inverse-surface": "#e2e2e2",
+                    "surface": "#131313",
+                    "surface-tint": "#c6c6c7",
+                    "primary-fixed-dim": "#c6c6c7",
+                    "on-primary": "#2f3131",
+                    "secondary-fixed-dim": "#c6c6c6",
+                    "on-primary-fixed-variant": "#454747",
+                    "surface-container-lowest": "#0e0e0e",
+                    "secondary": "#c6c6c6",
+                    "on-tertiary": "#690100",
+                    "on-surface-variant": "#c4c7c8",
+                    "error": "#ffb4ab",
+                    "inverse-on-surface": "#303030",
+                    "on-surface": "#e2e2e2",
+                    "primary-container": "#e2e2e2",
+                    "outline-variant": "#444748",
+                    "on-primary-container": "#636565",
+                    "tertiary": "#ffffff",
+                    "on-primary-fixed": "#1a1c1c",
+                    "primary": "#ffffff",
+                    "on-tertiary-container": "#cc0100",
+                    "background": "#131313",
+                    "outline": "#8e9192",
+                    "on-secondary-fixed-variant": "#474747",
+                    "on-background": "#e2e2e2",
+                    "on-error": "#690005",
+                    "error-container": "#93000a",
+                    "surface-variant": "#353535",
+                    "surface-container": "#1f1f1f",
+                    "surface-bright": "#393939",
+                    "on-error-container": "#ffdad6",
+                    "inverse-primary": "#5d5f5f",
+                    "secondary-fixed": "#e2e2e2",
+                    "on-tertiary-fixed": "#410000"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "margin-page": "40px",
+                    "space-unit": "4px",
+                    "panel-gap": "2px"
+            },
+            "fontFamily": {
+                    "display-xl": [
+                            "Bricolage Grotesque"
+                    ],
+                    "label-sm": [
+                            "JetBrains Mono"
+                    ],
+                    "body-lg": [
+                            "Geist"
+                    ],
+                    "title-md": [
+                            "Geist"
+                    ],
+                    "headline-lg-mobile": [
+                            "Bricolage Grotesque"
+                    ],
+                    "headline-lg": [
+                            "Bricolage Grotesque"
+                    ]
+            },
+            "fontSize": {
+                    "display-xl": [
+                            "80px",
+                            {
+                                    "lineHeight": "72px",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "16px",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-lg": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "title-md": [
+                            "20px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "32px",
+                            {
+                                    "lineHeight": "30px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "44px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+        /* Halftone Pattern utility */
+        .halftone-bg {
+            background-image: radial-gradient(circle, #353535 1px, transparent 1.5px);
+            background-size: 8px 8px;
+        }
+        .halftone-bg-light {
+            background-image: radial-gradient(circle, #ffffff 1.5px, transparent 2px);
+            background-size: 10px 10px;
+        }
+        
+        /* Manga Noir Borders */
+        .manga-border-thick {
+            border: 3px solid #ffffff;
+        }
+        .manga-border-thin {
+            border: 1px solid #ffffff;
+        }
+        
+        /* Speed Lines effect (simulated with CSS gradients) */
+        .speed-lines {
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 10px,
+                rgba(255, 255, 255, 0.1) 10px,
+                rgba(255, 255, 255, 0.1) 12px
+            );
+        }
+
+        /* Hover inversion */
+        .hover-invert:hover {
+            background-color: #ffffff;
+            color: #131313;
+        }
+        .hover-invert:hover .material-symbols-outlined {
+            color: #131313;
+        }
+        
+        /* Custom scrollbar for manga feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131313; 
+            border-left: 1px solid #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ffffff; 
+        }
+        .view-panel.hidden { display: none !important; }
+        .manga-halftone {
+            background-image: radial-gradient(circle, #353535 2px, transparent 2px);
+            background-size: 8px 8px;
+        }
+        .ink-border-heavy { border: 4px solid #ffffff; }
+        .diagonal-cut {
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+        }
+        .manga-panel-queue {
+            background-color: #131313;
+            box-shadow: 4px 4px 0px 0px #ffffff;
+            transition: all 0s;
+        }
+        .manga-panel-queue:hover {
+            background-color: #ffffff;
+            color: #131313;
+            box-shadow: 6px 6px 0px 0px #e2e2e2;
+            transform: translate(-2px, -2px);
+        }
+        .drag-active {
+            background-color: #ffffff !important;
+            color: #131313 !important;
+        }
+        .drag-active .material-symbols-outlined { color: #131313 !important; }
+        .bg-speed-lines {
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 12px, transparent 12px, transparent 25px, rgba(255,255,255,0.05) 25px, rgba(255,255,255,0.05) 26px);
+        }
+        .bg-halftone {
+            background-image: radial-gradient(#393939 1px, transparent 1px);
+            background-size: 4px 4px;
+        }
+        .manga-panel-clip { clip-path: polygon(0 0, 100% 2%, 98% 100%, 2% 98%); }
+        .manga-panel-clip-2 { clip-path: polygon(2% 0, 100% 0, 98% 100%, 0 100%); }
+        .manga-checkbox input:checked + div { background-color: #ffffff; color: #131313; }
+        .manga-checkbox input:checked + div::after {
+            content: "X"; position: absolute; font-family: 'JetBrains Mono', monospace;
+            font-weight: bold; font-size: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+        .halftone-low { background-image: radial-gradient(circle, #353535 1px, transparent 1.5px); background-size: 8px 8px; }
+        .halftone-medium { background-image: radial-gradient(circle, #8e9192 1.5px, transparent 2px); background-size: 6px 6px; }
+        .halftone-high { background-image: radial-gradient(circle, #e2e2e2 2px, transparent 2.5px); background-size: 4px 4px; }
+        .manga-panel-export { border: 3px solid #ffffff; box-shadow: 6px 6px 0px 0px #ffffff; }
+        .btn-brutal { border: 2px solid #ffffff; background: #131313; color: #ffffff; transition: all 0.1s; cursor: pointer; }
+        .btn-brutal:hover { background: #ffffff; color: #131313; transform: translate(2px, 2px); }
+        .btn-brutal.active { background: #ffffff; color: #131313; font-weight: bold; }
+        .brush-stroke { position: relative; z-index: 1; }
+        .brush-stroke::before {
+            content: ''; position: absolute; top: -5px; left: -10px; right: -10px; bottom: -5px;
+            background: #ffffff; z-index: -1;
+            clip-path: polygon(2% 10%, 98% 5%, 95% 95%, 5% 90%, 0 50%);
+        }
+        .export-speed-lines {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background: repeating-linear-gradient(90deg, transparent, transparent 49px, rgba(255,255,255,0.03) 50px);
+        }
+    </style>
+</head>
+<body class="bg-background text-primary min-h-screen flex flex-col md:flex-row font-body-lg overflow-x-hidden">
+<!-- Mobile Top App Bar -->
+<header class="flex justify-between items-center w-full px-gutter py-4 bg-background dark:bg-background border-b-4 border-primary md:hidden sticky top-0 z-50">
+<div class="font-display-xl text-headline-lg-mobile tracking-tighter text-primary dark:text-primary uppercase border-r-4 border-primary pr-4">
+            VOREX STUDIO
+        </div>
+<div class="flex gap-4">
+<button class="text-primary dark:text-primary hover:bg-primary hover:text-background p-2 transition-none">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 0;">search</span>
+</button>
+<button class="text-primary dark:text-primary hover:bg-primary hover:text-background p-2 transition-none">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 0;">settings</span>
+</button>
+<button class="text-primary dark:text-primary hover:bg-primary hover:text-background p-2 transition-none">
+<span class="material-symbols-outlined" data-icon="help" style="font-variation-settings: 'FILL' 0;">help</span>
+</button>
+</div>
+</header>
+<!-- SideNavBar (Desktop) -->
+<nav id="sidebar-nav" class="hidden md:flex fixed left-0 top-0 h-full flex-col z-40 bg-background dark:bg-background w-64 border-r-4 border-primary">
+<div class="p-6 border-b-4 border-primary flex items-center gap-4">
+<div class="w-12 h-12 bg-surface-container-high rounded-full overflow-hidden manga-border-thick flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="account_circle" style="font-size: 40px;">account_circle</span>
+</div>
+<div>
+<h2 class="font-display-xl text-title-md text-primary tracking-tighter uppercase leading-tight">VOREX</h2>
+<p class="font-label-sm text-label-sm uppercase text-outline">Edición Pro</p>
+</div>
+</div>
+<div class="p-4 border-b-4 border-primary">
+<button class="w-full manga-border-thick py-3 font-label-sm text-label-sm uppercase hover-invert flex items-center justify-center gap-2 relative group overflow-hidden">
+<span class="absolute inset-0 speed-lines opacity-0 group-hover:opacity-100 transition-opacity"></span>
+<span class="material-symbols-outlined relative z-10" data-icon="add">add</span>
+<span class="relative z-10 font-bold">NUEVO PROYECTO</span>
+</button>
+</div>
+<div class="flex-grow flex flex-col font-label-sm text-label-sm uppercase mt-4">
+<button type="button" data-nav="proyectos" class="bg-primary text-background font-bold p-4 flex items-center gap-4 border-b-2 border-background -translate-x-1 -translate-y-1 transition-none relative shadow-[4px_4px_0px_#000000] border border-black z-10 w-full text-left">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+                Proyectos
+            </button>
+<button type="button" data-nav="editor" class="text-primary p-4 flex items-center gap-4 border-b-2 border-primary hover:bg-surface-container-highest transition-none w-full text-left">
+<span class="material-symbols-outlined">movie_edit</span>
+                Editor
+            </button>
+<button type="button" data-nav="compresor" class="text-primary p-4 flex items-center gap-4 border-b-2 border-primary hover:bg-surface-container-highest transition-none w-full text-left">
+<span class="material-symbols-outlined">compress</span>
+                Compresor
+            </button>
+<button type="button" data-nav="libreria" class="text-primary p-4 flex items-center gap-4 border-b-2 border-primary hover:bg-surface-container-highest transition-none w-full text-left">
+<span class="material-symbols-outlined">grid_view</span>
+                Librería
+            </button>
+<button type="button" data-nav="exportar" class="text-primary p-4 flex items-center gap-4 border-b-2 border-primary hover:bg-surface-container-highest transition-none w-full text-left">
+<span class="material-symbols-outlined">ios_share</span>
+                Exportar
+            </button>
+</div>
+<div class="mt-auto border-t-4 border-primary flex flex-col font-label-sm text-label-sm uppercase">
+<a class="text-primary p-4 flex items-center gap-4 border-b-2 border-primary hover:bg-surface-container-highest transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Ajustes
+            </a>
+<a class="text-primary p-4 flex items-center gap-4 hover:bg-surface-container-highest transition-none" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Salir
+            </a>
+</div>
+</nav>
+<div id="app-views" class="flex-grow md:ml-64 w-full min-h-screen">
+<!-- VIEW: Proyectos -->
+<main id="view-proyectos" class="view-panel p-gutter md:p-margin-page bg-background min-h-screen flex flex-col gap-gutter">
+<!-- Header Title -->
+<header class="border-b-4 border-primary pb-4 mb-4 flex justify-between items-end">
+<h1 class="font-display-xl text-headline-lg-mobile md:text-headline-lg uppercase tracking-tighter leading-none relative inline-block">
+                VOREX DASHBOARD
+                <span class="absolute -bottom-2 left-0 w-full h-2 bg-primary"></span>
+</h1>
+<div class="hidden md:flex gap-4">
+<button class="manga-border-thick px-4 py-2 font-label-sm text-label-sm uppercase hover-invert flex items-center gap-2 bg-background">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                    Filtrar
+                </button>
+</div>
+</header>
+<!-- Asymmetric Manga Panels Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter auto-rows-[minmax(200px,auto)]">
+<!-- Panel 1: Resumen de Estudio (Hero Panel) -->
+<section class="md:col-span-8 md:row-span-2 manga-border-thick bg-surface-container-low p-6 relative overflow-hidden flex flex-col group">
+<div class="absolute inset-0 halftone-bg opacity-30 pointer-events-none z-0"></div>
+<!-- Manga diagonal cut simulation (visual only) -->
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary -rotate-45 translate-x-16 -translate-y-16 flex items-end justify-center pb-2 pointer-events-none z-10">
+<span class="font-label-sm text-background font-bold uppercase rotate-45 text-[10px]">STATUS: OK</span>
+</div>
+<div class="relative z-10 flex-grow flex flex-col justify-between">
+<div>
+<h2 class="font-display-xl text-title-md uppercase bg-primary text-background inline-block px-2 py-1 mb-4 border border-black">
+                            Resumen de Estudio
+                        </h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+<div class="manga-border-thin p-4 bg-background hover:bg-primary hover:text-background transition-none cursor-pointer">
+<span class="font-label-sm text-outline block mb-2 uppercase">Proyectos Activos</span>
+<span class="font-display-xl text-headline-lg-mobile tracking-tighter">14</span>
+</div>
+<div class="manga-border-thin p-4 bg-background hover:bg-primary hover:text-background transition-none cursor-pointer">
+<span class="font-label-sm text-outline block mb-2 uppercase">Renders Pendientes</span>
+<span class="font-display-xl text-headline-lg-mobile tracking-tighter">03</span>
+</div>
+<div class="manga-border-thin p-4 bg-background hover:bg-primary hover:text-background transition-none cursor-pointer">
+<span class="font-label-sm text-outline block mb-2 uppercase">Espacio Utilizado</span>
+<span class="font-display-xl text-headline-lg-mobile tracking-tighter">84%</span>
+</div>
+<div class="manga-border-thin p-4 bg-background hover:bg-primary hover:text-background transition-none cursor-pointer flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-4xl mb-2" data-icon="monitoring">monitoring</span>
+<span class="font-label-sm uppercase">Ver Analíticas</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Panel 2: Quick Actions -->
+<section class="md:col-span-4 md:row-span-1 manga-border-thick bg-primary text-background p-6 relative overflow-hidden flex flex-col justify-center">
+<h3 class="font-display-xl text-title-md uppercase mb-4 border-b-2 border-background pb-2">Acciones Rápidas</h3>
+<div class="flex flex-col gap-3 font-label-sm uppercase">
+<button type="button" data-goto="libreria" class="flex justify-between items-center p-3 border border-background hover:bg-background hover:text-primary transition-none group w-full text-left">
+<span>Importar Media</span>
+<span class="material-symbols-outlined group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="flex justify-between items-center p-3 border border-background hover:bg-background hover:text-primary transition-none group">
+<span>Revisar Logs</span>
+<span class="material-symbols-outlined group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</section>
+<!-- Panel 3: System Status -->
+<section class="md:col-span-4 md:row-span-1 manga-border-thick bg-background p-6 flex flex-col justify-between relative group overflow-hidden">
+<div class="absolute inset-0 speed-lines opacity-10 pointer-events-none"></div>
+<h3 class="font-label-sm uppercase text-outline relative z-10">Estado del Motor</h3>
+<div class="relative z-10 flex items-end justify-between mt-4">
+<span class="font-display-xl text-headline-lg tracking-tighter text-error">CRÍTICO</span>
+<span class="material-symbols-outlined text-error text-4xl" data-icon="warning">warning</span>
+</div>
+<p class="font-label-sm text-outline mt-2 relative z-10">Actualización de GPU requerida para exportación 8K.</p>
+</section>
+<!-- Panel 4: Galería de Proyectos Recientes -->
+<section class="md:col-span-12 manga-border-thick bg-surface-container-lowest p-6">
+<div class="flex justify-between items-end border-b-2 border-primary pb-2 mb-6">
+<h2 class="font-display-xl text-title-md uppercase">Proyectos Recientes</h2>
+<a class="font-label-sm uppercase text-outline hover:text-primary underline decoration-2 underline-offset-4" href="#">Ver Todos</a>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Project Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-video manga-border-thick bg-surface-container-highest relative overflow-hidden mb-3">
+<img alt="A brutalist architectural scene edited in high contrast black and white with dramatic lighting, evoking a futuristic manga setting. The composition is sharp and angled." class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-0" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKtm8L4Uu99koMnuhwjZeQTmOC7Q-iuHPCHrz9qWnH08avjB-xturGvLD8Gl4pTMVBpq3x0eOFjZXi_2sDHoRoKQAKqR-fl6TlVEhtwYxE_qGFrJlqAX1qY2qpdrDIseLOkjrJMbSpCCnRTXFvAgsbG-7ApuFcijAicVQ6oOezN-AR3tTl0rAhoFhQ-yR-pL2VDXmgIMNOylAzVRzfQS5FornNqKueM2NH1Rq4fxx8MsMeeRMo514_ot6Z584MKao0M8Aebr9r2rI"/>
+<!-- Overlay Play Button -->
+<div class="absolute inset-0 bg-background/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-none">
+<div class="bg-primary text-background p-2 border-2 border-black">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Timestamp label -->
+<div class="absolute bottom-2 right-2 bg-background text-primary font-label-sm text-[10px] px-1 border border-primary">
+                                02:45:10
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg font-bold uppercase truncate pr-2">Campaña NEO-TOKYO</h4>
+<p class="font-label-sm text-outline mt-1">Editado hace 2h</p>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-video manga-border-thick bg-surface-container-highest relative overflow-hidden mb-3">
+<div class="absolute inset-0 halftone-bg flex items-center justify-center z-0">
+<span class="material-symbols-outlined text-4xl text-outline" data-icon="image_not_supported">image_not_supported</span>
+</div>
+<!-- Timestamp label -->
+<div class="absolute bottom-2 right-2 bg-background text-primary font-label-sm text-[10px] px-1 border border-primary z-10">
+                                00:15:00
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg font-bold uppercase truncate pr-2">Secuencia de Acción 04</h4>
+<p class="font-label-sm text-outline mt-1 text-error">Faltan archivos (3)</p>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="group cursor-pointer">
+<div class="aspect-video manga-border-thick bg-surface-container-highest relative overflow-hidden mb-3">
+<img alt="Retro computing hardware setup with glowing green text on crt monitors, stark shadows, high contrast, industrial cyberpunk aesthetic." class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-0" data-alt="A striking digital installation art piece featuring glowing, generative geometric shapes suspended in a vast, minimalist gallery space. The room is illuminated by high-key, soft white lighting that creates a bright, modern light-mode aesthetic. The artwork relies on a sophisticated palette of deep blacks and pristine whites, punctuated by intense accents of vibrant red. The mood is serene yet technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5GYgEb9iKPm7nnf9Li20rHJEcqVA6cTxaH78fZaOJS8YHqqHeyGunKKIUM75K1zdJx8s04BYwE74jPutz064NrN2V4pEvLIOgdQ6SwbYe-7tPZo7i4wQDKTTguj3LOb-D2T55BStWJHl6lSYfp6Y_adb5HU-cyz7CzHoz8nvgySOZZgDnc-6BR8DsFsvad3KnMq2dG77TmVzaCBC1DLJ7D1ieYg0D9WnMMrVLww2xy7rKvD-Uj4kDw5TS4he5vIOhTTzL9wtkieo"/>
+<!-- Overlay Play Button -->
+<div class="absolute inset-0 bg-background/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-none">
+<div class="bg-primary text-background p-2 border-2 border-black">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<!-- Timestamp label -->
+<div class="absolute bottom-2 right-2 bg-background text-primary font-label-sm text-[10px] px-1 border border-primary">
+                                01:12:33
+                            </div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h4 class="font-body-lg font-bold uppercase truncate pr-2">Glitch Intro V2</h4>
+<p class="font-label-sm text-outline mt-1">Renderizando... 45%</p>
+</div>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="more_vert">more_vert</span></button>
+</div>
+</div>
+<!-- Project Card 4 (Add New) -->
+<div class="group cursor-pointer flex flex-col h-full">
+<div class="aspect-video manga-border-thick border-dashed bg-background hover:bg-surface-container-high transition-none flex flex-col items-center justify-center text-outline hover:text-primary mb-3 flex-grow">
+<span class="material-symbols-outlined text-4xl mb-2" data-icon="add_circle">add_circle</span>
+<span class="font-label-sm uppercase font-bold">NUEVO</span>
+</div>
+<div class="flex justify-center items-start opacity-0">
+<!-- Placeholder to keep grid alignment -->
+<div>
+<h4 class="font-body-lg font-bold uppercase">Placeholder</h4>
+<p class="font-label-sm">Placeholder</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+
+<!-- VIEW: Editor -->
+<div id="view-editor" class="view-panel hidden h-screen flex flex-col bg-speed-lines overflow-hidden" aria-hidden="true">
+<header class="flex justify-between items-center w-full px-gutter py-4 bg-background border-b-4 border-primary z-30 shrink-0">
+<span class="font-display-xl text-headline-lg-mobile tracking-tighter text-primary uppercase border-r-4 border-primary pr-4 leading-none">VOREX STUDIO</span>
+<div class="flex items-center gap-6">
+<div class="relative hidden sm:block">
+<input class="bg-background border-b-2 border-primary text-primary font-label-sm text-label-sm uppercase py-1 focus:outline-none w-48 placeholder:text-surface-tint" placeholder="BUSCAR..." type="text"/>
+</div>
+</div>
+</header>
+<div class="flex-1 flex flex-col p-gutter gap-gutter overflow-hidden min-h-0">
+<div class="flex-1 flex gap-gutter min-h-0">
+<section class="flex-1 border-4 border-primary bg-surface-container-lowest relative flex flex-col overflow-hidden manga-panel-clip">
+<div class="absolute top-0 left-0 bg-primary text-background border-b-2 border-r-2 border-primary px-3 py-1 z-20">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-widest">Previsualización</span>
+</div>
+<div class="flex-1 relative w-full bg-surface-dim flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-halftone opacity-30 mix-blend-overlay pointer-events-none"></div>
+<img id="editor-preview-placeholder" alt="" class="w-full h-full object-cover filter grayscale contrast-125 brightness-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6QLOg74unNp0mDIyT-PHAFyFZeU1m1TjGE1IoVJjc5CwdIiVEoabtgDLo6RAWUN3n_gCO5dsI-ag2heP2Rpw_-Sh5V1kYfgBSTiVsNcHa-VD1OGlqlg7y2VHVGkmxc4052kFCdOl-qgwRzwn7DZ1TTENbjG6RYou1fqJnEhoZu-MABEST58oimsupKwJZmIr9QkjiAs60dU-rV_62BiF_aAm1xs8wAmpb-ql2UxGeXvj4TNJ-ux8JvXzN0WZQjy7tXuc9I89bMAI"/>
+<video id="editor-preview-video" class="hidden w-full h-full object-contain bg-black" controls playsinline></video>
+<div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-background border-2 border-primary p-2 z-10">
+<button type="button" id="editor-play-btn" class="w-10 h-10 flex items-center justify-center bg-primary text-background border-2 border-primary hover:bg-background hover:text-primary transition-none"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span></button>
+</div>
+</div>
+</section>
+<section class="w-80 border-4 border-primary bg-surface flex flex-col relative overflow-hidden shrink-0 hidden lg:flex">
+<div class="border-b-4 border-primary bg-background p-3"><span class="font-display-xl text-title-md uppercase tracking-tight">Efectos de Tinta</span></div>
+<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-6">
+<div class="flex flex-col gap-2">
+<label class="font-label-sm text-label-sm uppercase bg-background px-1 border border-primary">Contraste Bruto</label>
+<div class="h-6 w-full border-2 border-primary bg-surface-container-low"><div class="h-full bg-primary w-[85%] border-r-2 border-background"></div></div>
+</div>
+<button type="button" data-goto="exportar" class="mt-auto w-full border-4 border-primary bg-primary text-background font-display-xl text-title-md uppercase py-2 hover:bg-background hover:text-primary transition-none">IR A EXPORTAR</button>
+</div>
+</section>
+</div>
+<section class="h-48 lg:h-72 border-4 border-primary bg-background flex flex-col relative manga-panel-clip-2 shrink-0">
+<div class="absolute top-0 right-0 bg-primary text-background border-b-2 border-l-2 border-primary px-3 py-1 z-20">
+<span class="font-label-sm text-label-sm uppercase font-bold tracking-widest">Línea de Tiempo</span>
+</div>
+<div class="h-10 border-b-2 border-primary flex items-center px-4 gap-4 bg-surface-container-lowest">
+<span class="font-label-sm text-label-sm text-surface-tint">00:01:24:12</span>
+</div>
+<div class="flex-1 bg-surface-dim flex items-center justify-center">
+<p class="font-label-sm text-outline uppercase">Importa vídeos en Librería para ver clips</p>
+</div>
+</section>
+</div>
+</div>
+
+<!-- VIEW: Librería -->
+<main id="view-libreria" class="view-panel hidden mt-[72px] md:mt-0 p-gutter flex flex-col lg:flex-row gap-gutter bg-background manga-halftone min-h-[calc(100vh-72px)] md:min-h-screen relative" aria-hidden="true">
+<div class="flex-1 flex flex-col items-center justify-center ink-border-heavy bg-surface diagonal-cut relative group cursor-pointer min-h-[400px] lg:min-h-0" id="drop-zone">
+<div class="mb-8 p-6 rounded-full border-4 border-primary group-hover:bg-primary group-hover:text-background transition-none">
+<span class="material-symbols-outlined text-6xl block">upload_file</span>
+</div>
+<h2 class="font-display-xl text-headline-lg-mobile md:text-headline-lg uppercase text-center max-w-2xl px-6 leading-none mb-4">Arrastra tus ideas aquí</h2>
+<p class="font-label-sm text-label-sm text-outline uppercase tracking-widest text-center">O haz clic para explorar tus archivos</p>
+<input class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20" id="file-input" multiple type="file" accept="video/*,audio/*,.mp4,.mov,.webm,.mkv,.wav,.mp3"/>
+</div>
+<aside class="w-full lg:w-80 flex flex-col gap-4 shrink-0 overflow-y-auto">
+<div class="sticky top-0 bg-background/90 pt-2 pb-4 z-10 border-b-4 border-primary flex justify-between items-end">
+<div>
+<h3 class="font-display-xl text-title-md uppercase tracking-tight">Cola de Importación</h3>
+<p id="import-queue-count" class="font-label-sm text-label-sm text-outline">Sin archivos</p>
+</div>
+<button type="button" id="clear-queue-btn" class="font-label-sm text-label-sm border-2 border-primary px-3 py-1 hover:bg-primary hover:text-background">LIMPIAR</button>
+</div>
+<div id="import-queue-list" class="flex flex-col gap-4 flex-1"></div>
+<div class="pt-4 border-t-4 border-primary">
+<button type="button" id="import-all-btn" class="w-full border-4 border-primary bg-primary text-background font-display-xl text-title-md uppercase py-4 hover:bg-background hover:text-primary transition-none disabled:opacity-50" disabled>IMPORTAR ARCHIVOS</button>
+</div>
+</aside>
+</main>
+
+<!-- VIEW: Exportar -->
+<main id="view-exportar" class="view-panel hidden relative z-10 p-gutter md:p-margin-page flex flex-col min-h-screen overflow-y-auto pb-24 md:pb-0" aria-hidden="true">
+<div class="export-speed-lines"></div>
+<div class="relative z-10 mb-8 flex justify-between items-end border-b-4 border-primary pb-4">
+<div>
+<h2 class="font-display-xl text-headline-lg-mobile md:text-headline-lg uppercase tracking-tighter">AJUSTES DE EXPORTACIÓN</h2>
+<p id="export-project-name" class="font-label-sm text-label-sm uppercase tracking-widest mt-2 text-on-surface-variant">Proyecto_Final_v3.vpx</p>
+</div>
+</div>
+<div id="export-progress" class="hidden relative z-10 mb-4 border-4 border-primary p-4 bg-surface-container-low">
+<p id="export-progress-text" class="font-label-sm text-label-sm uppercase mb-2">Preparando...</p>
+<div class="w-full h-4 border-2 border-primary bg-background"><div id="export-progress-bar" class="h-full bg-primary transition-all" style="width:0%"></div></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter flex-1 relative z-10">
+<div class="md:col-span-7 flex flex-col gap-6">
+<div class="manga-panel-export bg-background p-6 relative">
+<span class="font-label-sm text-label-sm uppercase font-bold bg-primary text-background px-2 py-1">FORMATO DESTINO</span>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+<button type="button" data-format="mp4" class="btn-brutal p-4 flex flex-col items-center gap-2 active"><span class="font-title-md font-bold">MP4</span><span class="font-label-sm text-label-sm opacity-70">H.264</span></button>
+<button type="button" data-format="mov" class="btn-brutal p-4 flex flex-col items-center gap-2"><span class="font-title-md font-bold">MOV</span></button>
+<button type="button" data-format="webm" class="btn-brutal p-4 flex flex-col items-center gap-2"><span class="font-title-md font-bold">WEBM</span></button>
+<button type="button" data-format="gif" class="btn-brutal p-4 flex flex-col items-center gap-2"><span class="font-title-md font-bold">GIF</span></button>
+</div>
+</div>
+<div class="manga-panel-export bg-background p-6 relative flex-1 flex flex-col">
+<span class="font-label-sm text-label-sm uppercase font-bold bg-primary text-background px-2 py-1">VÍDEO</span>
+<div class="mt-4 space-y-6">
+<label class="font-label-sm text-label-sm uppercase block">Resolución</label>
+<select id="export-resolution" class="w-full bg-background text-primary border-2 border-primary p-3 font-body-lg">
+<option>4K UHD (3840 x 2160)</option>
+<option selected>1080p HD (1920 x 1080)</option>
+<option>720p HD (1280 x 720)</option>
+</select>
+<label class="font-label-sm text-label-sm uppercase block">FPS</label>
+<div class="flex gap-2 flex-wrap">
+<button type="button" data-fps="24" class="btn-brutal px-4 py-2 font-label-sm text-label-sm">24</button>
+<button type="button" data-fps="30" class="btn-brutal px-4 py-2 font-label-sm text-label-sm">30</button>
+<button type="button" data-fps="60" class="btn-brutal px-4 py-2 font-label-sm text-label-sm active">60</button>
+</div>
+<label class="font-label-sm text-label-sm uppercase flex justify-between"><span>Tasa de Bits</span><span id="quality-label" class="font-bold">Alta (30 Mbps)</span></label>
+<div id="quality-bar" class="w-full h-8 flex border-2 border-primary">
+<div data-quality="low" class="flex-1 halftone-low border-r-2 border-primary relative cursor-pointer"><span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 font-label-sm text-label-sm bg-background px-1">BAJA</span></div>
+<div data-quality="medium" class="flex-1 halftone-medium border-r-2 border-primary relative cursor-pointer"><span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 font-label-sm text-label-sm bg-background px-1">MEDIA</span></div>
+<div data-quality="high" class="flex-1 halftone-high relative cursor-pointer opacity-50"><div class="absolute inset-0 border-4 border-white pointer-events-none"></div><span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 font-label-sm text-label-sm bg-background px-1 font-bold">ALTA</span></div>
+</div>
+</div>
+</div>
+</div>
+<div class="md:col-span-5 flex flex-col gap-6">
+<div class="manga-panel-export bg-background p-6 relative">
+<span class="font-label-sm text-label-sm uppercase font-bold bg-primary text-background px-2 py-1">AUDIO &amp; EXTRAS</span>
+<div class="mt-4 space-y-4">
+<label class="flex items-center gap-3 cursor-pointer group">
+<div class="w-6 h-6 border-2 border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[18px] opacity-100">close</span></div>
+<span class="font-label-sm text-label-sm uppercase">Exportar Audio (AAC)</span>
+</label>
+</div>
+</div>
+<div class="manga-panel-export bg-surface-container-low p-6 flex flex-col justify-between border-4 flex-1">
+<span class="font-label-sm text-label-sm uppercase font-bold bg-primary text-background px-2 py-1 self-start">RESUMEN</span>
+<div class="mt-4 space-y-2 mb-8">
+<div class="flex justify-between font-label-sm text-label-sm border-b border-surface-variant pb-2"><span class="text-on-surface-variant uppercase">Duración</span><span id="summary-duration" class="font-bold">—</span></div>
+<div class="flex justify-between font-label-sm text-label-sm border-b border-surface-variant py-2"><span class="text-on-surface-variant uppercase">Origen</span><span id="summary-origin" class="font-bold text-right">Sin vídeo</span></div>
+<div class="flex justify-between font-label-sm text-label-sm pt-2"><span class="text-on-surface-variant uppercase">Tamaño Est.</span><span id="summary-size" class="font-title-md font-bold">—</span></div>
+</div>
+<button type="button" id="export-start-btn" class="brush-stroke w-full font-display-xl text-headline-lg-mobile md:text-headline-lg uppercase text-background font-black py-6 tracking-tighter flex items-center justify-center gap-4">
+<span>INICIAR</span>
+<span class="material-symbols-outlined group-hover:translate-x-2">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-background border-t-4 border-primary z-50 flex justify-around items-center h-20">
+<button type="button" data-mobile-nav="proyectos" class="flex flex-col items-center justify-center w-full h-full bg-primary text-background font-bold border-t-4 border-background -mt-[4px]"><span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">folder_open</span></button>
+<button type="button" data-mobile-nav="editor" class="flex flex-col items-center justify-center w-full h-full text-primary"><span class="material-symbols-outlined">movie_edit</span></button>
+<button type="button" data-mobile-nav="libreria" class="flex flex-col items-center justify-center w-full h-full text-primary"><span class="material-symbols-outlined">grid_view</span></button>
+<button type="button" data-mobile-nav="exportar" class="flex flex-col items-center justify-center w-full h-full text-primary"><span class="material-symbols-outlined">ios_share</span></button>
+</nav>
+
+<script type="module" src="app.js"></script>
+</body></html>
